@@ -5,8 +5,8 @@ WITH TotalSales AS (
     FROM SalesRecords
     GROUP BY EmployeeID), TopSalesEmployees AS (
     SELECT TOP 3 EmployeeID, TotalSales
-    FROM TotalSales
-    ORDER BY TotalSales DESC
+    FROM TotalSales--use cte
+    ORDER BY TotalSales DESC--top to buttom sales select top 3 
 )
-SELECT AVG(TotalSales) AS AverageTopSales
+SELECT AVG(TotalSales) AS AverageTopSales--get avg of top 3 sales
 FROM TopSalesEmployees;
